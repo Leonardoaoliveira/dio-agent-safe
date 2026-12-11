@@ -1,6 +1,7 @@
 # Sistema operacional
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Arquivos locais do harness
 .claude/settings.local.json

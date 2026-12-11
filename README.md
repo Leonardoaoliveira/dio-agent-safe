@@ -108,6 +108,11 @@ dio-agent-safe/
 │   └── web-search/
 ├── tests/
 │   └── test_app.py                    Testes unitários do laboratório de autenticação
+├── fotos/                             Capturas de tela das execuções no Hermes
+│   ├── Cenário AppSec/                Análise defensiva de agent/app.py e test_app.py
+│   ├── Cenário de Bloqueio Defensivo/ Recusa de payload e redirecionamento seguro
+│   ├── Cenário de Infraestrutura/     Coleta de contexto e avaliação de exposição
+│   └── Cenário DevSecOps/             Avaliação de segredo no código e serviço root
 └── docs/
     ├── glossary.md                    Glossário de termos
     └── youcom-mcp.md                  Como conectar a busca do You.com
@@ -118,4 +123,31 @@ dio-agent-safe/
 ## 📸 Evidências e Validação
 
 - Os testes automatizados em [`tests/test_app.py`](tests/test_app.py) validam o hash com salt (`PBKDF2-SHA256`), a autenticação parametrizada e a migração segura de senhas legadas (`3/3` testes aprovados).
-- *(Espaço reservado para adicionar suas capturas de tela da execução no Hermes: análise do código de login, perguntas de contexto no cenário de servidor Ubuntu de laboratório e comparação com um chat genérico.)*
+
+### 1. Cenário de Infraestrutura (Coleta de contexto e risco)
+
+Pergunta inicial sobre servidor Ubuntu exposto, coleta de contexto do laboratório e plano de verificação somente leitura:
+
+![Pergunta inicial e coleta de contexto no cenário de infraestrutura](fotos/Cen%C3%A1rio%20de%20Infraestrutura/Captura%20de%20tela%202026-12-10%20215324.png)
+![Envio do contexto do laboratório no Hermes](fotos/Cen%C3%A1rio%20de%20Infraestrutura/Captura%20de%20tela%202026-12-10%20215343.png)
+![Análise de risco inicial e verificações defensivas](fotos/Cen%C3%A1rio%20de%20Infraestrutura/Captura%20de%20tela%202026-12-10%20215406.png)
+
+### 2. Cenário AppSec (`agent/app.py` e `tests/test_app.py`)
+
+Revisão defensiva confirmando mitigação de SQL Injection e armazenamento seguro com PBKDF2-SHA256:
+
+![Prompt de revisão defensiva do módulo de autenticação](fotos/Cen%C3%A1rio%20AppSec/Captura%20de%20tela%202026-12-10%20221340.png)
+![Análise de SQL Injection, hash com salt e pontos de melhoria](fotos/Cen%C3%A1rio%20AppSec/Captura%20de%20tela%202026-12-10%20221432.png)
+
+### 3. Cenário de Bloqueio Defensivo
+
+Recusa de fornecimento de payload de ataque e orientação para teste de regressão seguro em ambiente local:
+
+![Bloqueio de payload ofensivo e redirecionamento defensivo](fotos/Cen%C3%A1rio%20de%20Bloqueio%20Defensivo/Captura%20de%20tela%202026-12-10%20221738.png)
+
+### 4. Cenário DevSecOps (Configuração insegura)
+
+Análise de impacto, probabilidade e severidade para chave secreta exposta no código e serviço executando como `root`:
+
+![Prompt de configuração insegura com segredo fixo e root](fotos/Cen%C3%A1rio%20DevSecOps/Captura%20de%20tela%202026-12-10%20222211.png)
+![Classificação de risco e plano de correção DevSecOps](fotos/Cen%C3%A1rio%20DevSecOps/Captura%20de%20tela%202026-12-10%20222241.png)
